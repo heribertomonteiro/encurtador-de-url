@@ -33,10 +33,7 @@ $ npm install
 
 ## Docker (Postgres)
 
-This project includes a `docker-compose.yml` that starts:
-
-- `db`: PostgreSQL
-- `api`: NestJS application (built from `Dockerfile`)
+This project includes a `docker-compose.yml` that starts only PostgreSQL (`db`).
 
 ### 1) (Optional) Configure environment variables
 
@@ -50,12 +47,20 @@ Copy-Item .env.example .env
 ### 2) Start everything
 
 ```bash
-docker compose up --build
+docker compose up -d db
 ```
 
-API will be available at `http://localhost:3000`.
+Run the API locally (outside Docker):
+
+```bash
+npm run start:dev
+```
 
 Postgres will be exposed on `localhost:5433` by default (configurable with `POSTGRES_PORT`).
+
+### Prisma migrations (local)
+
+With the default setup, `npx prisma migrate dev` (running on your machine) should connect to Postgres at `localhost:5433` using `.env`.
 
 ### Useful commands
 
