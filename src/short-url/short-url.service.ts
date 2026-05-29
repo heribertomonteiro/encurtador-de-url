@@ -9,6 +9,10 @@ export class ShortUrlService {
 
   constructor(private prisma: PrismaService){}
 
+  async findAll() {
+    return this.prisma.shortUrl.findMany();
+  }
+
   async create(createShortUrlDto: CreateShortUrlDto) {
     const shortCode = nanoid(6);
 
